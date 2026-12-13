@@ -1,2 +1,4 @@
 Git and GitHub notes will add soon 
 
+in python i want to print("somethings")
+
