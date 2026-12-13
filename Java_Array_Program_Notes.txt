@@ -1,0 +1,678 @@
+JAVA ARRAY PROGRAMS - INTERVIEW NOTES
+
+Single-file Notepad edition Original programs from your uploaded notes,
+converted into plain text.
+
+Required common imports for applicable examples: import java.util.;
+import java.util.stream.;
+
+------------------------------------------------------------------------
+
+     int[] arr = {10, 20, 30, 40, 50, 10};
+
+Remove Duplicate 
+
+——————————-
+
+Set<Integer> set = new LinkedHashSet<>();
+
+for (int i = 0; i < arr.length; i++) {
+
+    set.add(arr[i]);
+
+}
+
+System.out.println(set);
+
+Print without duplicate ele:
+
+int[] arr = { 10, 20, 30, 40, 50, 10, 20, 30 };
+
+	for (int i = 0; i < arr.length; i++) {
+
+	boolean flag = false;
+
+	for (int j = i + 1; j < arr.length; j++) {
+
+	if (arr[i] == arr[j]) {
+
+	flag = true;
+
+	break;
+
+	}
+
+	}
+
+	if (!flag) {
+
+	System.out.print(arr[i] + ” “);
+
+	}
+
+	}
+
+First Repeative 
+
+int[] arr = { 10, 20, 30, 40, 50, 10, 20, 30 };
+
+	for (int i = 0; i < arr.length; i++) {
+
+	boolean flag = false;
+
+	for (int j = i + 1; j < arr.length; j++) {
+
+	if (arr[i] == arr[j]) {
+
+	flag = true;
+
+	break;
+
+	}
+
+	}
+
+	if (flag) {
+
+	System.out.print(arr[i] + ” “);
+
+	break;
+
+	}
+
+	}
+
+Count Duplicate
+
+int[] arr = {10, 20, 30, 20, 40, 10};
+
+int count = 0;
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] == arr[j]) {
+
+            count++;
+
+        }
+
+    }
+
+}
+
+System.out.println(“Duplicates =” + count);
+
+Find Duplicate 
+
+int[] arr = {10, 20, 30, 20, 40, 10};
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] == arr[j]) {
+
+            System.out.println(arr[i]);
+
+        }
+
+    }
+
+}
+
+	int[] arr = { 10, 20, 30, 40, 50, 10, 20, 30 };
+
+	for (int i = 0; i < arr.length; i++) {
+
+	int count = 0;
+
+	for (int j = 0; j < arr.length; j++) {
+
+	if (arr[i] == arr[j]) {
+
+	count++;
+
+	}
+
+	}
+
+	if (count == 1) {
+
+	System.out.println(“Non-repeating =” + arr[i]);
+
+	break;
+
+	}
+
+	}
+
+int[] a = {10, 20, 30, 40};
+
+int[] b = {30, 40, 50, 60};
+
+for (int i = 0; i < a.length; i++) {
+
+    for (int j = 0; j < b.length; j++) {
+
+        if (a[i] == b[j]) {
+
+            System.out.println(a[i]);
+
+            break;
+
+        }
+
+    }
+
+}
+
+	int[] arr = { 10, 20, 30, 40, 50, 10, 20, 30 };
+
+	for (int i = 0; i < arr.length; i++) {
+
+	for (int j = i + 1; j < arr.length; j++) {
+
+	if (arr[i] > arr[j]) {
+
+	int temp = arr[i];
+
+	arr[i] = arr[j];
+
+	arr[j] = temp;
+
+	}
+
+	}
+
+	}
+
+	System.out.println(“Sorting ASC Array” + Arrays.toString(arr));
+
+int[] arr = {50, 20, 40, 10, 30};
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] < arr[j]) {
+
+            int temp = arr[i];
+
+            arr[i] = arr[j];
+
+            arr[j] = temp;
+
+        }
+
+    }
+
+}
+
+System.out.println(java.util.Arrays.toString(arr));
+
+int[] arr = { 10, 20, 30, 40, 50, 10, 20, 30 };
+
+	int fmax = 0, smax = 0, tmax = 0;
+
+	for (int no : arr) {
+
+	if (no > fmax) {
+
+	tmax = smax;
+
+	smax = fmax;
+
+	fmax = no;
+
+	}
+
+	else if (no > smax) {
+
+	tmax = fmax;
+
+	fmax = no;
+
+	}
+
+	else if (no > tmax) {
+
+	tmax = no;
+
+	}
+
+	}
+
+	System.out.println(“Fmax:” + fmax);
+
+	System.out.println(“Smax:” + smax);
+
+	System.out.println(“Tmax:” + tmax);
+
+	int[] arr = { 10, 20, 30, 40, 50 };
+
+	// k rotate
+
+	for (int i = 0; i < 3; i++) {
+
+	int first = arr[0], j;
+
+	for (j = 0; j < arr.length - 1; j++) {
+
+	arr[j] = arr[j + 1];
+
+	}
+
+	arr[j] = first;
+
+	}
+
+	for (int i = 0; i < arr.length; i++) {
+
+	System.out.print(arr[i] + ” “);
+
+	}
+
+Merged Array
+
+	List<Integer> list = Stream.concat(Arrays.stream(arr1),
+Arrays.stream(arr2)).collect(Collectors.toList());
+
+	System.out.println(list);
+
+int[] arr = {10, 20, 30, 40, 50};
+
+int target = 90;
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = i + 1; j < arr.length; j++) {
+
+        for (int k = j + 1; k < arr.length; k++) {
+
+            if (arr[i] + arr[j] + arr[k] == target) {
+
+                System.out.println(
+
+                    arr[i] + “,” + arr[j] + “,” + arr[k]);
+
+            }
+
+        }
+
+    }
+
+}
+
+int[] arr = {10, 20, 30, 40, 50};
+
+int target = 70;
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = i + 1; j < arr.length; j++) {
+
+        if (arr[i] + arr[j] == target) {
+
+            System.out.println(arr[i] + ” + ” + arr[j]);
+
+        }
+
+    }
+
+}
+
+int[] a = {1, 2, 3, 4};
+
+int[] b = {3, 4, 5, 6};
+
+java.util.Set<Integer> set = new java.util.LinkedHashSet<>();
+
+for (int num : a) {
+
+    set.add(num);
+
+}
+
+for (int num : b) {
+
+    set.add(num);
+
+}
+
+System.out.println(set);
+
+int[] arr = {10, 50, 30, 80, 40};
+
+int k = 2;
+
+java.util.Arrays.sort(arr);
+
+System.out.println(arr[arr.length - k]);
+
+int[] arr = {10, 20, 10, 30, 20, 10};
+
+java.util.HashMap<Integer, Integer> map = new java.util.HashMap<>();
+
+for (int num : arr) {
+
+    map.put(num, map.getOrDefault(num, 0) + 1);
+
+}
+
+System.out.println(map);
+
+int[] arr = {50, 20, 40, 10, 30};
+
+int[] sorted = java.util.Arrays.stream(arr)
+
+        .sorted()
+
+        .toArray();
+
+System.out.println(java.util.Arrays.toString(sorted));
+
+int[] arr = {10, 15, 20, 25, 30, 35};
+
+java.util.Arrays.stream(arr)
+
+        .filter(num -> num % 2 == 0)
+
+        .forEach(System.out::println);
+
+int[] arr = {10, 50, 20, 80, 30};
+
+int max = java.util.Arrays.stream(arr)
+
+        .max()
+
+        .getAsInt();
+
+System.out.println(“Maximum =” + max);
+
+int[][] arr = {
+
+    {1, 2, 3},
+
+    {4, 5, 6},
+
+    {7, 8, 9}
+
+};
+
+for (int i = 0; i < arr.length; i++) {
+
+    for (int j = 0; j < arr[i].length; j++) {
+
+        System.out.print(arr[i][j] + ” “);
+
+    }
+
+    System.out.println();
+
+}
+
+int[][] arr = {
+
+    {1, 2, 3},
+
+    {4, 5, 6},
+
+    {7, 8, 9}
+
+};
+
+int sum = 0;
+
+for (int i = 0; i < arr.length; i++) {
+
+    sum += arr[i][i];
+
+}
+
+System.out.println(“Diagonal sum =” + sum);
+
+int[] a = {10, 20, 30};
+
+int[] b = {10, 20, 30};
+
+boolean equal = java.util.Arrays.equals(a, b);
+
+System.out.println(equal);
+
+int[] arr = {2, 3, 4, 5};
+
+int product = 1;
+
+for (int num : arr) {
+
+    product *= num;
+
+}
+
+System.out.println(“Product =” + product);
+
+Arrays
+
+int[] arr = {10, 20, 30, 40, 50};
+
+	for(int  i=0;i<arr.length;i++) {
+
+	System.out.print(arr[i]+” “);
+
+	}
+
+for(int a:arr) {
+
+	System.out.println(a);
+
+	}
+
+for(int i=arr.length-1;i>=0;i–) {
+
+	System.out.println(arr[i]);
+
+	}
+
+int[] arr = { 10, 20, 30, 40, 50 };
+
+	int len = arr.length;
+
+	System.out.println(“Length of array is :”+len);
+
+	int sum = 0;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	sum = sum + arr[i];
+
+	}
+
+	System.out.println(“sum of array ele:”+sum);
+
+	double avg=sum/len;
+
+	System.out.println(“average of array is :”+avg);
+
+int min=arr[0];
+
+	for(int i=1;i<len;i++) {
+
+	if(arr[i]<min) {
+
+	min=arr[i];
+
+	}
+
+	}
+
+	System.out.println(“Minimum no is :”+min);
+
+int max=arr[0];
+
+	for(int i=1;i<arr.length;i++) {
+
+	if (arr[i]>max) {
+
+	max=arr[i];
+
+	}
+
+	}
+
+	System.out.println(“Maximize no is :”+max);
+
+int[] arr = { 10, 20, 30, 40, 50, 5 };
+
+	int count = 0;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	if (arr[i] % 2 == 0) {
+
+	System.out.print(arr[i] + ” “);
+
+	count++;
+
+	}
+
+	}
+
+	System.out.println();
+
+	System.out.println(“Even count is :” + count);
+
+int[] arr = { 10, 20, 30, 40, 50, 5 };
+
+	int count = 0;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	if (arr[i] % 2 == 1) {
+
+	System.out.print(arr[i] + ” “);
+
+	count++;
+
+	}
+
+	}
+
+	System.out.println();
+
+	System.out.println(“Odd count is :” + count);
+
+int count = 0;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	if (arr[i] % 5 == 0) {
+
+	System.out.print(arr[i] + ” “);
+
+	count++;
+
+	}
+
+	}
+
+	System.out.println();
+
+	System.out.println(“Divisible by 5  count is :” + count);
+
+	}
+
+int count = 0;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	if (arr[i] % 5 == 0) {
+
+	sum = sum + arr[i];
+
+	System.out.print(arr[i] + ” “);
+
+	count++;
+
+	}
+
+	}
+
+	System.out.println();
+
+	System.out.println(“Divisible by 5  count is :” + count);
+
+	System.out.println(“Divisible by 5  sum is :” + sum);
+
+	int[] arr = { 10, 20, 30, 40, 50, 5 };
+
+	int search = 70;
+
+	boolean flag = false;
+
+	for (int i = 0; i < arr.length; i++) {
+
+	if (arr[i] == search) {
+
+	flag = true;
+
+	break;
+
+	}
+
+	}
+
+	if (flag) {
+
+	System.out.println(“Element is found”);
+
+	}
+
+	else {
+
+	System.out.println(“Element is not  found”);
+
+	}
+
+int start=0;
+
+	int end=arr.length-1;
+
+	while(start<end) {
+
+	int temp=arr[start];
+
+	arr[start]=arr[end];
+
+	arr[end]=temp;
+
+	start++;
+
+	end–;
+
+	}
+
+	System.out.println(Arrays.toString(arr));
+
+Integer[] arr = { 1, 2, 3, 5 };
+
+	int sum = 0;
+
+	int n = arr.length+1;
+
+	int totol_sum =  n *(n + 1) / 2;
+
+	System.out.println(totol_sum);
+
+	for (int i = 0; i < arr.length; i++) {
+
+	sum = sum + arr[i];
+
+	}
+
+	System.out.println(“sum of array is :” + sum);
+
+	int missingNo=totol_sum-sum;
+
+	System.out.println(missingNo);

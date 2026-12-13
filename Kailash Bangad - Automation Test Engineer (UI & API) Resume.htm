@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<!-- saved from url=(0082)file:///C:/Users/KailasBangad/.bob/playground/resume_automation_test_engineer.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kailash Bangad - Automation Test Engineer (UI &amp; API) Resume</title>
+    <style>
+        /* CSS Reset & Global Print Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Aptos', 'Calibri', 'Segoe UI', 'Helvetica', Arial, sans-serif;
+            font-size: 8.9pt;
+            line-height: 1.32;
+            color: #1a202c;
+            background-color: #4a5568;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Fixed 2-Page A4 Container */
+        .page {
+            width: 210mm;
+            height: 296.8mm;
+            margin: 15px auto;
+            padding: 10mm 12mm 9mm 12mm;
+            background-color: #ffffff;
+            border: 1.5px solid #0f2c59;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* PDF & Print Settings */
+        @media print {
+            body {
+                background-color: #ffffff;
+                padding: 0;
+            }
+
+            .page {
+                width: 210mm;
+                height: 296.8mm;
+                margin: 0 auto;
+                padding: 10mm 12mm 9mm 12mm;
+                border: 1.5px solid #0f2c59 !important;
+                box-shadow: none;
+                page-break-after: always;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .page:last-child {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Premium Header Styling */
+        .header {
+            text-align: center;
+            background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+            border-bottom: 2px solid #0f2c59;
+            padding: 4px 6px 6px 6px;
+            margin-bottom: 7px;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .header h1 {
+            font-size: 17.5pt;
+            font-weight: 800;
+            color: #0f2c59;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .header .target-titles {
+            font-size: 9.1pt;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 3px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .header .contact-info {
+            font-size: 8.5pt;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .header .contact-info .separator {
+            color: #2563eb;
+            font-weight: 700;
+            margin: 0 5px;
+        }
+
+        .header .contact-info a {
+            color: #1e40af;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Section Headings with Colored Background Bar */
+        .section {
+            margin-bottom: 5.5px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            background-color: #f1f5f9;
+            border-left: 3.5px solid #0f2c59;
+            padding: 2px 7px;
+            margin-bottom: 4px;
+            border-radius: 0 3px 3px 0;
+        }
+
+        .section-title {
+            font-size: 9.5pt;
+            font-weight: 800;
+            color: #0f2c59;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        /* Summary Text */
+        .summary-text {
+            text-align: justify;
+            font-size: 8.6pt;
+            color: #2d3748;
+            line-height: 1.32;
+            margin-bottom: 2px;
+        }
+
+        /* Highlight Callout Cards (Key Achievements Grid) */
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-top: 2px;
+            margin-bottom: 2px;
+        }
+
+        .highlight-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 3px solid #2563eb;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 8.3pt;
+            line-height: 1.25;
+            color: #1e293b;
+        }
+
+        .highlight-card strong {
+            color: #0f2c59;
+            font-weight: 700;
+        }
+
+        /* Technical Skills Matrix */
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5px;
+        }
+
+        .skill-line {
+            font-size: 8.4pt;
+            line-height: 1.25;
+            color: #1e293b;
+        }
+
+        .skill-line strong {
+            color: #0f2c59;
+            font-weight: 700;
+            min-width: 145px;
+            display: inline-block;
+        }
+
+        .skill-badge {
+            background-color: #eff6ff;
+            color: #1e40af;
+            padding: 0.5px 3px;
+            border-radius: 2px;
+            font-weight: 600;
+            border: 0.5px solid #dbeafe;
+        }
+
+        /* Experience Item Styles */
+        .experience-item {
+            margin-bottom: 4.5px;
+        }
+
+        .company-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5px;
+        }
+
+        .company-name {
+            font-size: 9.1pt;
+            font-weight: 800;
+            color: #0f2c59;
+        }
+
+        .dates-location {
+            font-size: 8.2pt;
+            font-weight: 700;
+            color: #475569;
+            text-align: right;
+        }
+
+        .role-title {
+            font-size: 8.7pt;
+            font-weight: 700;
+            color: #1e40af;
+        }
+
+        .project-details {
+            font-size: 8.3pt;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 1.5px;
+        }
+
+        .responsibilities-list {
+            margin-left: 14px;
+            margin-top: 1px;
+            margin-bottom: 1.5px;
+        }
+
+        .responsibilities-list li {
+            font-size: 8.3pt;
+            margin-bottom: 1.2px;
+            color: #1e293b;
+            line-height: 1.25;
+            text-align: justify;
+        }
+
+        .tech-stack {
+            font-size: 8pt;
+            color: #475569;
+            background-color: #f8fafc;
+            padding: 1.5px 5px;
+            border-radius: 2px;
+            border: 0.5px solid #e2e8f0;
+            margin-top: 1.5px;
+        }
+
+        .tech-stack strong {
+            color: #0f2c59;
+            font-weight: 700;
+        }
+
+        /* Education & Certifications */
+        .education-item {
+            margin-bottom: 2.5px;
+            font-size: 8.3pt;
+            color: #1e293b;
+        }
+
+        .education-degree {
+            font-weight: 700;
+            color: #0f2c59;
+        }
+
+        .cert-list {
+            margin-left: 14px;
+            margin-top: 1px;
+        }
+
+        .cert-list li {
+            font-size: 8.3pt;
+            margin-bottom: 1px;
+            color: #1e293b;
+        }
+
+        .cert-list li strong {
+            color: #0f2c59;
+        }
+
+        /* Footer */
+        .page-footer {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 7.5pt;
+            color: #64748b;
+            border-top: 0.8px solid #cbd5e1;
+            padding-top: 2px;
+        }
+
+        .page-footer .footer-tag {
+            font-weight: 600;
+            color: #0f2c59;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= PAGE 1 ================= -->
+    <div class="page">
+        <!-- HEADER -->
+        <header class="header">
+            <h1>KAILASH JUGALKISHOR BANGAD</h1>
+            <div class="target-titles">QA AUTOMATION ENGINEER (7+ YEARS) | JAVA | PYTHON | SELENIUM WEBDRIVER | TESTNG | PYTEST | CUCUMBER BDD | REST API | JENKINS | CI/CD | AGILE QA</div>
+            <div class="contact-info">
+                <span>Pune, India</span>
+                <span class="separator">|</span>
+                <span>+91 9860876823</span>
+                <span class="separator">|</span>
+                <span>kailash.bangad13@gmail.com</span>
+                <span class="separator">|</span>
+                <span><a href="https://linkedin.com/in/kailash-bangad-26b37215b">linkedin.com/in/kailash-bangad-26b37215b</a></span>
+            </div>
+        </header>
+
+        <!-- PROFESSIONAL SUMMARY -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Professional Summary</span>
+            </div>
+            <p class="summary-text">
+                Python Automation Test Engineer with <strong>7+ years</strong> of experience designing and maintaining scalable <strong>UI and API test automation</strong> using <span class="skill-badge">Java/Python Selenium WebDriver</span>, <span class="skill-badge">TestNG/PyTest</span>, <span class="skill-badge">REST Assured</span>, and <span class="skill-badge">Cucumber BDD</span>. Experienced in designing formal test cases and test plans from functional requirements, building Page Object Model frameworks, and validating REST APIs covering schema, integration, and regression testing. Delivered Java/TestNG Selenium suites across e-commerce, insurance, and payments projects.
+            </p>
+            <p class="summary-text">
+                Integrates automation suites with <strong>Jenkins, GitHub Actions, and Tekton CI/CD</strong> pipelines, validates backend data with <strong>SQL</strong> (Oracle, PostgreSQL, MySQL, SQL Server), and supports root cause analysis. Hands-on Python/PyTest automation on <strong>OpenShift and Kubernetes</strong>, with Playwright for UI and Requests/Hurl for API checks. Uses AI-assisted tools (<strong>IBM Bob, GitHub Copilot</strong>) to improve test design. Works closely with developers and QA teams in Agile/Scrum environments, with a background in QA leadership and mentoring.
+            </p>
+        </section>
+
+        <!-- KEY CAREER HIGHLIGHTS (Achievement Callout Cards) -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Key Career Highlights</span>
+            </div>
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <strong>80% Reduction in Manual Effort:</strong> Built a scalable Python &amp; PyTest framework with 15+ POM classes for Seismic.
+                </div>
+                <div class="highlight-card">
+                    <strong>90% Reduction in Flaky Tests:</strong> Optimized test stability via dynamic waits and intelligent retries.
+                </div>
+                <div class="highlight-card">
+                    <strong>Java &amp; Selenium Frameworks:</strong> Built modular POM, Cucumber BDD, and TestNG suites for Sephora, Marsh McLennan, and Dyson.
+                </div>
+                <div class="highlight-card">
+                    <strong>API &amp; CI/CD Pipelines:</strong> Automated REST Assured suites with SQL validation and regression gates in Jenkins, GitHub Actions, and Tekton.
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL SKILLS -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Technical Skills</span>
+            </div>
+            <div class="skills-container">
+                <div class="skill-line"><strong>Programming Languages:</strong> Java, Python, SQL</div>
+                <div class="skill-line"><strong>UI Automation:</strong> Selenium WebDriver, Selenium Grid, Playwright, Web Application Automation, Cross-Browser Testing, End-to-End UI Testing</div>
+                <div class="skill-line"><strong>Java Automation:</strong> Cucumber BDD, TestNG, JUnit, Page Object Model (POM), Hybrid Framework, Data-Driven Framework</div>
+                <div class="skill-line"><strong>API Testing &amp; Automation:</strong> REST Assured, Postman, Newman, API Chaining, OAuth 2.0, JWT Authentication, JSON/XML Schema (Contract) Validation, Request/Response Validation</div>
+                <div class="skill-line"><strong>Build &amp; Config:</strong> Maven, YAML (Tekton pipelines, Kubernetes manifests)</div>
+                <div class="skill-line"><strong>CI/CD &amp; DevOps:</strong> Jenkins, GitHub Actions, Tekton, ArgoCD, Docker, OpenShift, Kubernetes</div>
+                <div class="skill-line"><strong>Version Control:</strong> Git, GitHub, GitLab, Bitbucket</div>
+                <div class="skill-line"><strong>Databases:</strong> Oracle, PostgreSQL, MySQL, SQL Server (complex SQL queries and backend data validation)</div>
+                <div class="skill-line"><strong>Test Management &amp; Reporting:</strong> Jira, Zephyr Scale, TestRail, Confluence, Allure Reports, ExtentReports</div>
+                <div class="skill-line"><strong>Python Automation:</strong> Python, PyTest, Selenium WebDriver (Python), Python Requests, Playwright, Hurl, Custom Python Automation Frameworks, Formal Test Case &amp; Test Plan Design</div>
+                <div class="skill-line"><strong>Testing Methodologies:</strong> Functional, Regression, Smoke, Sanity, Integration, API, End-to-End, Security, Agile, Scrum, SDLC, STLC</div>
+                <div class="skill-line"><strong>AI-Assisted Tools:</strong> IBM Bob, GitHub Copilot (test design, automation development, defect analysis)</div>
+            </div>
+        </section>
+
+        <!-- PROFESSIONAL EXPERIENCE (Part 1) -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Professional Experience</span>
+            </div>
+
+            <!-- Persistent Systems - IBM -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">Persistent Systems Ltd. | Pune, India</span>
+                    <span class="dates-location">July 2026 – Present</span>
+                </div>
+                <div class="role-title">Senior Automation Test Engineer – API / CLI / UI</div>
+                <div class="project-details">Client: IBM | Project: IBM Sovereign Core – Cloud Platform Automation</div>
+                <ul class="responsibilities-list">
+                    <li>Designed, developed, and maintained automated Functional Verification Testing (FVT) and Build Verification Testing (BVT) suites across API, CLI, and UI layers.</li>
+                    <li>Developed automation solutions using Python, PyTest, Requests, Playwright, Go (Ginkgo), and Hurl on OpenShift/Kubernetes clusters.</li>
+                    <li>Converted manual TestRail scenarios into automated test suites using reusable clients, fixtures, and Page Object Model components.</li>
+                    <li>Integrated automated regression suites into Tekton CI/CD pipelines and validated GitOps deployments using ArgoCD.</li>
+                    <li>Performed security validation, including secret detection (detect-secrets), Mend vulnerability scanning, and TLS verification.</li>
+                    <li>Collaborated with platform engineering teams to investigate defects, analyze execution logs, and improve release quality.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Python, PyTest, Playwright, Go, Ginkgo, Hurl, OpenShift, Kubernetes, Tekton, ArgoCD, PostgreSQL, Jira, TestRail.</div>
+            </div>
+
+            <!-- Persistent Systems - Seismic -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">Persistent Systems Ltd. | Pune, India</span>
+                    <span class="dates-location">July 2025 – June 2026</span>
+                </div>
+                <div class="role-title">Senior Engineering Lead – Quality</div>
+                <div class="project-details">Client: Seismic | Project: Meeting Experience Platform</div>
+                <ul class="responsibilities-list">
+                    <li>Architected an end-to-end automation framework using Python, PyTest, Selenium WebDriver, and Page Object Model, with 15+ reusable POM classes for scalability and maintainability.</li>
+                    <li>Automated critical meeting lifecycle workflows and tested REST/SOAP services in SOA architecture, including authentication and test data.</li>
+                    <li>Designed and configured multi-tenant Jenkins CI/CD regression pipelines with Allure reporting, achieving 80% reduction in manual effort.</li>
+                    <li>Led QA engineering activities, mentored team members, conducted Git pull request reviews, and established automation coding standards.</li>
+                    <li>Developed test cases, test plans, and test documentation, including checklists and test case records.</li>
+                    <li>Applied BDD practices with PyTest to improve testing efficiency.</li>
+                    <li>Collaborated with development and QA teams on system requirements and functionality.</li>
+                    <li>Analyzed and troubleshot test results, identifying areas for software improvement.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Python, PyTest, Selenium WebDriver, REST APIs, POM, Jenkins, Allure, Git, Jira.</div>
+            </div>
+        </section>
+
+        <div class="page-footer">
+            <span class="footer-tag">Kailash Bangad — Automation Test Engineer (UI &amp; API)</span>
+            <span>Page 1 of 2</span>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 2 ================= -->
+    <div class="page">
+        <!-- PROFESSIONAL EXPERIENCE (Part 2) -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Professional Experience (Continued)</span>
+            </div>
+
+            <!-- GSPANN Technologies - Sephora -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">GSPANN Technologies | Pune, India</span>
+                    <span class="dates-location">January 2025 – July 2025</span>
+                </div>
+                <div class="role-title">Senior Software Test Engineer</div>
+                <div class="project-details">Client: Sephora | Project: Global E-Commerce &amp; Retail Platform</div>
+                <ul class="responsibilities-list">
+                    <li>Designed, developed, and maintained UI automation scripts using Java, Selenium WebDriver, and TestNG for enterprise e-commerce applications.</li>
+                    <li>Developed and enhanced reusable automation components using Page Object Model and Maven-based project structure.</li>
+                    <li>Automated end-to-end web application workflows covering product search, product catalog, shopping cart, checkout, and loyalty reward programs.</li>
+                    <li>Implemented API automation using REST Assured for backend service validation and data integrity.</li>
+                    <li>Performed cross-browser testing using Selenium Grid across Chrome, Firefox, and Edge.</li>
+                    <li>Integrated automated regression and smoke test suites with Jenkins CI/CD pipelines; tracked and resolved functional defects in Jira.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Java, Selenium WebDriver, TestNG, Maven, REST Assured, Jenkins, Git, Postman, MySQL, Jira, Selenium Grid.</div>
+            </div>
+
+            <!-- Span Idea Systems - Marsh McLennan -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">Span Idea Systems Pvt. Ltd. | Pune, India</span>
+                    <span class="dates-location">September 2023 – December 2024</span>
+                </div>
+                <div class="role-title">Senior Software Test Engineer</div>
+                <div class="project-details">Client: Marsh McLennan | Project: Co-Brand Car Insurance Application</div>
+                <ul class="responsibilities-list">
+                    <li>Designed and implemented a BDD-based automation framework using Java, Selenium WebDriver, TestNG, Cucumber, and Maven.</li>
+                    <li>Developed reusable automation scripts following Page Object Model design principles.</li>
+                    <li>Automated end-to-end insurance workflows covering quotations, premium calculations, policy issuance, and claims across European markets.</li>
+                    <li>Created and maintained Cucumber feature files, step definitions, and reusable automation components.</li>
+                    <li>Developed REST API automation using REST Assured for backend service validation.</li>
+                    <li>Performed API response validation and backend database verification using complex SQL queries in PostgreSQL.</li>
+                    <li>Led sprint automation deliverables, reviewed test cases, coordinated defect triaging, and supported production release validation.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Java, Selenium WebDriver, TestNG, Cucumber BDD, Maven, REST Assured, Jenkins, PostgreSQL, Jira.</div>
+            </div>
+
+            <!-- LTI-Mindtree - Dyson -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">LTI-Mindtree Pvt. Ltd. | Pune, India</span>
+                    <span class="dates-location">August 2021 – September 2023</span>
+                </div>
+                <div class="role-title">Senior Software Test Engineer</div>
+                <div class="project-details">Client: Dyson | Project: Global E-Commerce Platform</div>
+                <ul class="responsibilities-list">
+                    <li>Developed and maintained Java-based UI automation scripts using Selenium WebDriver and TestNG.</li>
+                    <li>Automated critical e-commerce workflows covering product search, shopping cart, payment gateways, and order management.</li>
+                    <li>Implemented reusable automation components and maintained Selenium regression suites.</li>
+                    <li>Developed REST API automation for inventory and payment services using REST Assured and Postman.</li>
+                    <li>Integrated automated test execution into Jenkins CI/CD pipelines; executed functional, regression, sanity, and cross-browser testing.</li>
+                    <li>Supported UAT activities, defect investigation, and production release validation.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Java, Selenium WebDriver, TestNG, Maven, REST Assured, Jenkins, Git, PostgreSQL, Jira, Allure.</div>
+            </div>
+
+            <!-- Unify Technologies - NPCI -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">Unify Technologies | Hyderabad, India</span>
+                    <span class="dates-location">May 2020 – June 2021</span>
+                </div>
+                <div class="role-title">Software Test Engineer</div>
+                <div class="project-details">Client: NPCI – National Payments Corporation of India | Project: File Integrity Monitoring (FIM)</div>
+                <ul class="responsibilities-list">
+                    <li>Executed functional, integration, failover, and security testing of banking security and file integrity monitoring applications.</li>
+                    <li>Performed API validation using Postman and conducted cyberattack simulation testing.</li>
+                    <li>Identified, documented, and tracked defects in Jira to support application reliability and banking security compliance.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Security Testing, Functional Testing, Integration Testing, Postman, Linux, Windows, Jira.</div>
+            </div>
+
+            <!-- Ops Away - Silvercar -->
+            <div class="experience-item">
+                <div class="company-header">
+                    <span class="company-name">Ops Away IT Services Pvt. Ltd. | Hyderabad, India</span>
+                    <span class="dates-location">April 2019 – March 2020</span>
+                </div>
+                <div class="role-title">Quality Analyst</div>
+                <div class="project-details">Client: Silvercar | Project: Airport Car Rental (ACR) Platform</div>
+                <ul class="responsibilities-list">
+                    <li>Tested web and mobile applications covering vehicle reservations, digital car unlocking, trip management, and payment workflows.</li>
+                    <li>Executed functional, boundary, regression, and API testing using Postman; tracked defects through to resolution in Jira.</li>
+                </ul>
+                <div class="tech-stack"><strong>Environment:</strong> Web Testing, Mobile Testing, Postman, Jira, Functional Testing, Agile/Scrum.</div>
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Education</span>
+            </div>
+            <div class="education-item">
+                <div class="company-header">
+                    <span class="education-degree">Bachelor of Engineering (B.E.) – Information Technology</span>
+                    <span class="dates-location">2013 – 2017</span>
+                </div>
+                <div>Dr. D.Y. Patil College of Engineering, Akurdi, Pune, India</div>
+            </div>
+            <div class="education-item">
+                <div class="company-header">
+                    <span class="education-degree">Higher Secondary Certificate (HSC)</span>
+                    <span class="dates-location">2012 – 2013</span>
+                </div>
+                <div>J.E.S. College, Jalna, India</div>
+            </div>
+            <div class="education-item">
+                <div class="company-header">
+                    <span class="education-degree">Secondary School Certificate (SSC)</span>
+                    <span class="dates-location">2010 – 2011</span>
+                </div>
+                <div>S.B. High School, Jalna, India</div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATIONS & AWARDS -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-title">Certifications &amp; Awards</span>
+            </div>
+            <ul class="cert-list">
+                <li><strong>SPOT On Award &amp; Certificate of Appreciation (2021):</strong> Recognized for technical excellence and client satisfaction.</li>
+                <li><strong>Secure Delivery for Testing Learning Path (2022):</strong> Mindtree.</li>
+            </ul>
+        </section>
+
+        <div class="page-footer">
+            <span class="footer-tag">Kailash Bangad — Automation Test Engineer (UI &amp; API)</span>
+            <span>Page 2 of 2</span>
+        </div>
+    </div>
+
+
+
+</body></html>
