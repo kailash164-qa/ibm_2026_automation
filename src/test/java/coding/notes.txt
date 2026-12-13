@@ -1,0 +1,1484 @@
+✅ Project Overview
+
+I worked for client Seismic, which is a leading Sales Enablement SaaS platform used by enterprise organizations.
+
+The application helps sales and marketing teams:
+
+Manage and organize sales content
+
+Share personalized content with customers
+
+Track customer engagement analytics
+
+Integrate with CRM systems like Salesforce
+
+Improve sales productivity using insights
+
+It is a cloud-based web application with multi-tenant architecture and role-based access control.
+=================================================================
+import java.io.FileInputStream;
+import java.io.IOException;
+
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class ReadExcelExample {
+
+    public static void main(String[] args) throws IOException {
+
+        // 1️⃣ Provide file path
+        FileInputStream fis = new FileInputStream("employee.xlsx");
+
+        // 2️⃣ Create Workbook
+        Workbook workbook = new XSSFWorkbook(fis);
+
+        // 3️⃣ Get Sheet
+        Sheet sheet = workbook.getSheetAt(0);
+
+        // 4️⃣ Get total rows
+        int rowCount = sheet.getPhysicalNumberOfRows();
+
+        // 5️⃣ Loop through rows
+        for (int i = 0; i < rowCount; i++) {
+
+            Row row = sheet.getRow(i);
+
+            int colCount = row.getPhysicalNumberOfCells();
+
+            for (int j = 0; j < colCount; j++) {
+
+                Cell cell = row.getCell(j);
+
+                // Handle different cell types
+                switch (cell.getCellType()) {
+
+                    case STRING:
+                        System.out.print(cell.getStringCellValue() + "   ");
+                        break;
+
+                    case NUMERIC:
+                        System.out.print(cell.getNumericCellValue() + "   ");
+                        break;
+
+                    default:
+                        System.out.print("   ");
+                }
+            }
+            System.out.println();
+        }
+
+        // 6️⃣ Close resources
+        workbook.close();
+        fis.close();
+    }
+}
+
+===============================================================================
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+public class WriteMultipleData {
+
+    public static void main(String[] args) throws IOException {
+
+        Workbook workbook = new XSSFWorkbook();
+        Sheet sheet = workbook.createSheet("EmployeeData");
+
+        String[][] data = {
+                {"Emp ID", "Name", "Salary"},
+                {"1", "Raj", "2000"},
+                {"2", "Amit", "3000"},
+                {"3", "Neha", "4000"}
+        };
+
+        for (int i = 0; i < data.length; i++) {
+
+            Row row = sheet.createRow(i);
+
+            for (int j = 0; j < data[i].length; j++) {
+
+                Cell cell = row.createCell(j);
+                cell.setCellValue(data[i][j]);
+            }
+        }
+
+        FileOutputStream fos = new FileOutputStream("EmployeeData.xlsx");
+        workbook.write(fos);
+
+        fos.close();
+        workbook.close();
+
+        System.out.println("Multiple data written successfully!");
+    }
+}
+==================================================================================
+		public static void reverseString1() {
+		
+		
+		String str = "kailash";
+		String rev = "";
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char charAt = str.charAt(i);
+			rev = charAt + rev;
+
+		}
+		System.out.println(rev);
+	}
+	
+======================================================================
+public static void reverseString2(){
+	
+	
+	String str = "automation";
+		String rev = "";
+		
+		for(int i=str.length()-1;i>=0;i--) {
+			
+			rev=rev+str.charAt(i);
+			
+		}
+	
+		System.out.println(rev);
+}
+=====================================================================
+
+public static boolean isPalimdrome() {
+
+		String str = "kailash";
+
+		if (str.isBlank() || str.isEmpty() || str == null) {
+
+			return false;
+
+		}
+
+		int i = 0;
+		int j = str.length() - 1;
+
+		while (i < j) {
+
+			if (str.charAt(i) != str.charAt(j)) {
+				return false;
+
+			}
+			i++;
+			j--;
+		}
+
+		return true;
+	}
+	
+======================================================================
+	
+		String str = "kailash";
+		char[] arr = str.toCharArray();
+
+		int left = 0;
+		int right = arr.length - 1;
+
+		while (left < right) {
+
+			char temp = arr[left];
+			arr[left] = arr[right];
+			arr[right] = temp;
+
+			left++;
+			right--;
+
+		}
+
+		System.out.println(arr);
+
+		if (arr.equals(str)) {
+
+			System.out.println("its palimdrome");
+
+		}
+
+		else {
+			System.out.println("not a palimdrome");
+		}
+
+========================================================
+String str="automation";
+		
+		StringBuffer stringBuffer = new StringBuffer(str);
+		stringBuffer.reverse();
+		
+		System.out.println("reversed :"+stringBuffer);
+		
+=============================================================
+String input = "Hello World";
+
+        StringBuilder sb = new StringBuilder(input);
+        String reversed = sb.reverse().toString();
+
+        System.out.println("Reversed: " + reversed);
+==========================================================================
+String str="automation is complex";
+		
+		String[] arr = str.split(" ");
+		
+		for(int i=arr.length-1;i>=0;i--)
+		{
+			System.out.print(arr[i]+" ");
+			
+			
+		}
+==============================================================================
+Shift all negative number
+----------------------------------
+
+int j = 0;
+
+		for (int i = 0; i < arr.length; i++) {
+
+			if (arr[i] < 0) {
+
+				int temp = arr[i];
+				arr[i] = arr[j];
+				arr[j] = temp;
+
+				j++;
+
+			}
+
+		}
+
+		System.out.println(Arrays.toString(arr));
+		
+		
+		
+===========================================================
+Shift all zeroes
+------------------------
+Integer[] arr = { 2, -4, 8, -1, 0, -7, 0, 1, 6, 0, 3 };
+		List<Integer> collect = Stream
+				.concat(Arrays.stream(arr).filter(x -> x != 0), Arrays.stream(arr).filter(x -> x == 0))
+				.collect(Collectors.toList());
+		System.out.println(collect);
+		
+=========================================================================================================
+
+// reverse each word
+
+		String str = "automation is complex";
+
+		String output = "";
+
+		String[] words = str.split(" ");
+
+		for (String word : words) {
+
+			String rev = "";
+
+			for (int i = word.length() - 1; i >= 0; i--) {
+
+				rev = rev + word.charAt(i);
+			}
+			output = output + rev + " ";
+
+		}
+
+		System.out.println(output);//noitamotua si xelpmoc 
+		
+========================================================================================================
+reverse ODD and EVEN
+------------------------------------
+String str = "ipl am kailash bangad sameer to palki";
+		String output = "";
+
+		String[] words = str.split(" ");
+
+		for (int i = 0; i < words.length; i++) {
+			String rev = "";
+
+			if (i % 2 == 0) {
+
+				String word = words[i];
+
+				for (int j = word.length() - 1; j >= 0; j--)
+
+				{
+
+					rev = rev + word.charAt(j);
+
+				}
+
+				output = output + rev + " ";
+
+			}
+
+			else {
+
+				output = output + words[i];
+			}
+			output = output + " ";
+		}
+
+		System.out.println(output);
+
+============================================================================================================
+ String str = "EPAM Interview";
+        int count = str.length();
+        System.out.println("Total Characters: " + count);
+ =========================================================================================
+ public class CountOnlyAlphabets {
+    public static void main(String[] args) {
+        String str = "EPAM 2025!";
+        int count = 0;
+
+        for(char c : str.toCharArray()) {
+            if(Character.isLetter(c)) {
+                count++;
+            }
+        }
+
+        System.out.println("Alphabet Count: " + count);
+    }
+}
+====================================================================================
+
+public class CountCharactersWithoutLength {
+    public static void main(String[] args) {
+        String str = "EPAM";
+        int count = 0;
+
+        for(char c : str.toCharArray()) {
+            count++;
+        }
+
+        System.out.println("Total Characters: " + count);
+    }
+}
+========================================================================================
+public class CountUsingCharAt {
+    public static void main(String[] args) {
+        String str = "Java";
+        int count = 0;
+
+        for(int i = 0; i < str.length(); i++) {
+            count++;
+        }
+
+        System.out.println("Total Characters: " + count);
+    }
+}
+==============================================================================================
+
+public class CountVowelsStream {
+
+    public static void main(String[] args) {
+        String str = "Java Programming";
+
+        long count = str.toLowerCase()
+                        .chars()
+                        .filter(c -> "aeiou".indexOf(c) != -1)
+                        .count();
+
+        System.out.println("Vowel Count: " + count);
+    }
+}
+==================================================================================
+public class CountVowelsConsonants {
+
+    public static void main(String[] args) {
+        String str = "EPAM Interview 2026";
+        str = str.toLowerCase();
+
+         
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+
+            if (ch >= 'a' && ch <= 'z') {
+                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+    }
+}
+==========================================================================================
+
+		String str = "java programming";
+
+		long count = str.toLowerCase().chars().filter(c -> "aeiou".indexOf(c) != -1)
+				
+				.peek(c->System.out.print((char)c+" "))
+				
+				.count();
+
+		System.out.println("\nvowels count:" + count);
+=============================================================================================
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public class VowelFrequency {
+
+    public static void main(String[] args) {
+        String str = "EPAM Interview";
+
+        Map<Character, Long> map = str.toLowerCase()
+                .chars()
+                .mapToObj(c -> (char) c)
+                .filter(c -> "aeiou".indexOf(c) != -1)
+                .collect(Collectors.groupingBy(
+                        Function.identity(),
+                        Collectors.counting()
+                ));
+
+        map.forEach((k, v) -> System.out.println(k + " : " + v));
+    }
+}
+=========================================================================================================
+ public static String removeDuplicates(String string) {
+        // Create a set to track characters we've already seen
+        Set<Character> seen = new HashSet<>();
+        
+        // Create a StringBuilder to store the result
+        StringBuilder result = new StringBuilder();
+        
+        // Loop through each character in the string
+        for (char ch : string.toCharArray()) {
+            // If we haven't seen this character before
+            if (!seen.contains(ch)) { 
+                // Add it to our seen set
+                seen.add(ch);
+                // Add it to our result
+                result.append(ch);
+            }
+        }
+        
+        // Return the result as a string
+        return result.toString();
+    }
+    
+    // Main method to test the function
+    public static void main(String[] args) {
+        // Example 1
+        String text1 = "hello";
+        System.out.println("Input: '" + text1 + "'");
+        System.out.println("Output: '" + removeDuplicates(text1) + "'");
+        System.out.println();
+        
+        // Example 2
+        String text2 = "programming";
+        System.out.println("Input: '" + text2 + "'");
+        System.out.println("Output: '" + removeDuplicates(text2) + "'");
+        System.out.println();
+        
+        // Example 3
+        String text3 = "aabbcc";
+        System.out.println("Input: '" + text3 + "'");
+        System.out.println("Output: '" + removeDuplicates(text3) + "'");
+        System.out.println();
+        
+        // Example 4
+        String text4 = "java";
+        System.out.println("Input: '" + text4 + "'");
+        System.out.println("Output: '" + removeDuplicates(text4) + "'");
+        
+        
+    }
+  =====================================================================================
+  Remove Duplicate from character 
+  -----------------------------------------
+		String str="kailash";
+		String remv="";
+		
+		
+		for(char ch:str.toCharArray()) {
+			
+			if (!remv.contains(ch+"")) {
+				
+				remv=remv+ch;
+				
+			}
+			
+		}
+		
+		System.out.println(remv);
+=================================================================================================
+String str = "javav";
+		char arr[] = str.toCharArray();
+		for (int i = 0; i < arr.length; i++) {
+
+			for (int j = i + 1; j < arr.length; j++) {
+				if (arr[i] == arr[j]) {
+
+					System.out.println(arr[i]);
+
+				}
+
+			}
+		}
+		
+==============================================================================================
+String str = "kumar world at lighthouse";
+
+		// using hashmap
+		Map<Character, Integer> map = new HashMap<Character, Integer>();
+
+		for (char ch : str.toCharArray()) {
+			if (map.containsKey(ch)) {
+
+				map.put(ch, map.get(ch) + 1);
+
+			} else {
+				map.put(ch, 1);
+			}
+
+		}
+			System.out.println(map);
+			
+			Set<Entry<Character, Integer>> entrySet = map.entrySet();
+			for(Map.Entry<Character, Integer> entry:entrySet) {
+				
+				if (entry.getValue()>1) {
+					
+					System.out.println(entry.getKey()+":"+entry.getValue());
+					
+				}
+				
+				
+				
+			}
+======================================================================================================
+String str="kailash bangad";
+		
+		String[] arr = str.split(" ");
+		for(String s:arr) {
+			
+			System.out.print(s.substring(0, 1).toUpperCase()+s.substring(1, s.length())+" ");
+			
+			
+		}
+==========================================================================================================
+import java.util.*;
+
+public class FirstNonRepeated {
+
+    public static Character findFirstNonRepeated(String str) {
+
+        Map<Character, Integer> map = new LinkedHashMap<>();
+
+        // Count frequency
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        // Find first character with count 1
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                return entry.getKey();
+            }
+        }
+
+        return null;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(findFirstNonRepeated("programming"));
+    }
+}
+==============================================================================
+public class Main {
+    public static void main(String[] args) {
+
+        String s = "Responsiioble";  // expected output = Rpnbl
+        Map<Character, Integer> map = new HashMap<>();
+
+        // Step 1: count frequency
+        for (char ch : s.toCharArray()) {
+            map.put(ch, map.getOrDefault(ch, 0) + 1);
+        }
+
+        // Step 2: print characters whose frequency is 1 (in order)
+        StringBuilder result = new StringBuilder();
+        for (char ch : s.toCharArray()) {
+            if (map.get(ch) == 1) {
+                result.append(ch);
+            }
+        }
+
+        System.out.println(result.toString());
+    }
+}
+
+
+
+
+
+
+
+=====================================================================================================
+
+public static void toggleCase() {
+
+String str2 = "M   a  r   y  ".toLowerCase().replaceAll("\\s{2,}", "");
+
+String str="kailash bangad in baner!!";
+
+String[] arr = str.split(" ");
+
+for(String a:arr) {
+
+System.out.print(a.substring(0,1).toLowerCase()+a.substring(1,a.length()).toUpperCase()+" ");
+
+}
+System.out.println();
+}
+=================================================================================
+String str = "Kailash Bangad";
+		StringBuffer sb = new StringBuffer();
+
+		char[] charArray = str.toCharArray();
+
+		for (char ch : charArray) {
+
+			if (Character.isUpperCase(ch)) {
+				sb.append(Character.toLowerCase(ch));
+
+			} else if (Character.isLowerCase(ch)) {
+				sb.append(Character.toUpperCase(ch));
+			}
+
+			else {
+				sb.append(ch);
+			}
+
+		}
+
+		System.out.println("OG : " + str);
+
+		System.out.println("toggle :" + sb);
+===============================================================================
+public static void printAllSubString() {
+
+		String str = "abc";
+		for (int i = 0; i < str.length(); i++) {
+
+			for (int j = i + 1; j <= str.length(); j++) {
+
+				System.out.println(str.substring(i, j));
+			}
+		}
+
+	}
+o/p:
+a
+ab
+abc
+b
+bc
+c
+============================================
+public static void getOccurenceOfChracter(String str, char val) {
+		int count = 0;
+		for (char ch : str.toCharArray()) {
+			if (ch == val) {
+				count++;
+
+			}
+
+		}
+		System.out.println(val + ":" + count);
+	}
+o/p: getOccurenceOfChracter("soma sundari", 's');
+s:2
+=================================================================
+public static boolean panagramOrNot() {
+
+		String str = "abcdefghijklmnopqrstuvwxyz";
+		if (str.length() < 26) {
+			return false;
+		} else {
+			for (char ch = 'a'; ch <= 'z'; ch++) {
+
+				if (str.indexOf(ch) < 0) {
+					return false;
+				}
+			}
+		}
+		System.out.println("string is panagram");
+		return true;
+	}
+o/p:
+System.out.println(panagramOrNot());
+string is panagram
+true
+===============================================================
+	public static void duplicateWords() {
+
+		String str = "Java is not Easy than Python Java is powerful";
+		str = str.toLowerCase();
+		String[] words = str.split(" ");
+		
+		for (int i = 0; i < words.length; i++) {
+			for (int j = i + 1; j < words.length; j++) {
+
+				if (words[i].equals(words[j])) {
+					
+					System.out.println(words[j]);
+				}
+			}
+			
+
+		}
+	}
+	
+	
+ 
+ o/p:
+java
+is
+===============================================================
+printing Last character in String 
+
+	List<String> list=List.of("India", "USA", "Nepal");
+
+
+	for(String str:list) {
+		
+				
+				System.out.println(str.charAt(str.length()-1));
+				
+				
+				
+	}
+
+1.	print each character in string 
+String str="kailash Bangad";
+		for(int i=0;i<str.length();i++)
+		{
+			//getting character in string 
+			//charAt -> return each character in string
+			char ch=str.charAt(i);
+			//print each character in string 
+			System.out.println(ch);
+		}
+
+o/p:
+k
+a
+i
+l
+a
+s
+h
+ 
+B
+a
+n
+g
+a
+d
+
+2.	print each character ASCII value in string
+
+String str="abcd";
+		for(int i=0;i<str.length();i++)
+		{	char ch=str.charAt(i);
+			//print each character ASCII value in string 
+			System.out.println(ch+":"+(int)ch);
+		}
+
+o/p:
+a:97
+b:98
+c:99
+d:100
+
+3.	Print only UpperCase Character form a String 
+
+
+String str = "KailAsh";
+			int count=0;
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isUpperCase(ch)) {
+				System.out.println(ch);
+				count++;
+
+			}
+
+		} System.out.println("uppercase character of count  is:"+count);
+
+o/p:
+K
+A
+uppercase character of count  is:2
+
+
+4.	Print only LowerCase Character form a String 
+String str = "KailAsh";
+				int count=0;
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isLowerCase(ch)) {
+				System.out.println(ch);
+				count++;
+			}
+
+		}
+System.out.println("lowercase character of count  is:" + count);
+o/p:
+a
+i
+l
+s
+h
+lowercase character of count  is:5
+
+
+=====================
+	int ns=0;
+		String str="edd123fg44vvv33";
+		String[] split = str.split("\\D");
+		for(String str1:split) {
+			if (!str1.isEmpty()) {
+				ns=ns+Integer.parseInt(str1);
+			}
+			
+			
+		}
+		System.out.println(ns);
+	}
+	
+	
+	
+	
+	==============================================
+
+5 Print only digit
+String str = "Kai45lAsh12";
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isDigit(ch)) {
+				System.out.println(ch);
+			}
+
+		}
+o/p:
+4
+5
+1
+2
+6 Check given character is string or not 
+char ch1 = 'A';
+		char ch2 = '9';
+		char ch3 = 'a';
+
+		boolean b1, b2, b3;
+		b1 = Character.isLetter(ch1);
+		b2 = Character.isLetter(ch2);
+		b3 = Character.isLetter(ch3);
+		String str1 = "The character " + ch1 + " is a letter: " + b1;
+		String str2 = "The character " + ch2 + " is a letter: " + b2;
+		String str3 = "The character " + ch3 + " is a letter: " + b3;
+		System.out.println(str1);
+		System.out.println(str2);
+		System.out.println(str3);
+
+o/p:
+The character A is a letter: true
+The character 9 is a letter: false
+The character a is a letter: true
+
+
+
+7.only add Lowercase ||Uppercase character in new String 
+
+String str = "KailAsh";
+		String ns = "";
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isLowerCase(ch)) {
+				ns += ch;
+			}
+
+		}
+		System.out.println(ns);
+o/p:
+ailsh
+
+8. separate digit and character in string
+String str = "Kail345Ash";
+		String d = "";
+		String r = "";
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isDigit(ch)) {
+				d += ch;
+			} else {
+				r += ch;
+			}
+
+		}
+		System.out.println(d+" "+r);
+o/p:
+345 KailAsh
+
+
+9. Remove WhiteSpaces
+String str = "      Kail345Ash";
+		String d = "";
+		
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (!Character.isWhitespace(ch)) {
+				d += ch;
+			} 
+
+		}
+		System.out.println(d);
+
+o/p:
+Kail345Ash
+
+
+10. Reverse case of string 
+
+String str = "Kail345Ash";
+		String d = "";
+		
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (Character.isUpperCase(ch)) {
+				d = d+Character.toLowerCase(ch);
+			}else {
+				d = d+Character.toUpperCase(ch);
+			} 
+
+		}
+		System.out.println(d);
+
+o/p:
+kAIL345aSH
+
+11.Peglatin String
+
+String str = "SOMESH";
+		String pl = "";
+		
+
+		for (int i = 0; i < str.length(); i++) {
+
+			char ch = str.charAt(i);
+			if (ch=='A'||ch=='E'||ch=='I'||ch=='O'||ch=='U') {
+				if (i==0) {
+					pl=str+"WAY";
+				}else {
+					pl=str.substring(i)+str.substring(0, i)+"AY";
+					break;
+					
+				}
+			}
+
+		}
+		System.out.println(pl);
+
+
+
+String str1 = "abc"; // store in SCP
+		String str2 = "abc"; // store in SCP
+		// only 1 object is created
+		String str3 = new String("abc"); // store in heap memory
+		String str4 = new String("abc"); // store in Heap Memory
+		System.out.println("*****************************");
+		System.out.println("str1 hascode:" + str1.hashCode());
+		System.out.println("str2 hascode:" + str2.hashCode());
+		System.out.println("str3 hascode:" + str3.hashCode());
+		System.out.println("str4 hascode:" + str4.hashCode());
+		System.out.println("*****************************");
+		System.out.println(str3 == str4);
+		System.out.println(str1 == str4);
+		System.out.println("str1.equals str4: " + str1.equals(str4));
+		System.out.println("str3.equals str4: " + str3.equals(str4));
+		System.out.println("str3.compareTo str4: " + str3.compareTo(str4));
+		System.out.println("*****************************");
+		/*
+		 * The equals() method matches content of the strings whereas == operator
+		 * matches object or reference of the strings. String. compareTo() Method if
+		 * string1 > string2, it returns positive number. if string1 < string2, it
+		 * returns negative number. if string1 == string2, it returns 0
+		 * 
+		 */
+
+
+o/p:
+*****************************
+str1 hascode:96354
+str2 hascode:96354
+str3 hascode:96354
+str4 hascode:96354
+*****************************
+false
+false
+str1.equals str4: true
+str3.equals str4: true
+str3.compareTo str4: 0
+====================================================================
+
+Feature		HashMap							ConcurrentHashMap
+Thread Safe	❌ No							✅ Yes
+Package		java.util						java.util.concurrent
+Performance	Fast (Single Thread)			Fast (Multi Thread)
+Null Key	1 allowed						Not allowed
+Null Value	Multiple allowed				Not allowed
+Locking		No locking						Segment/Node level locking
+Iterator	Fail-fast						Weakly consistent
+
+HashMap
+
+HashMap is a non-synchronized collection class from:
+
+Java → java.util package.
+
+Not thread-safe ❌
+
+Allows one null key
+
+Allows multiple null values
+
+Fast in single-threaded environment
+================================================
+ConcurrentHashMap
+
+ConcurrentHashMap is from:
+
+java.util.concurrent package.
+
+Thread-safe ✅
+
+Does NOT allow null key
+
+Does NOT allow null value
+
+Designed for multi-threaded applications
+
+
+
+SELECT MAX(salary) AS second_highest_salary
+FROM employees
+WHERE salary < (SELECT MAX(salary) FROM employees);
+
+
+Cucumber is a BDD testing  framework that allowing you to  write test cases in plain English using Gherkin, 
+and integrates with Selenium to automate web applications.
+It's widely used in Agile teams to bridge communication between devlopers,testers and business stakeholders
+1. 📖 Readable & Understandable
+
+Cucumber uses Gherkin syntax (Given-When-Then)
+👉 Makes test cases easy to understand for QA, Developers, and Business Analysts
+
+2. 🤝 Better Collaboration
+Bridges gap between Dev + QA + Business
+Everyone works on the same scenarios
+
+3. 📋 Acts as Living Documentation
+Feature files serve as:
+Requirements
+Test cases
+Automation scripts
+👉 Always up-to-date documentation
+
+4. 🔁 Reusability
+Step definitions can be reused across multiple scenarios
+👉 Reduces code duplication 
+
+5. 🧪 Improves Test Design
+Encourages thinking in:
+Positive scenarios
+Negative scenarios
+Edge cases
+
+6. ⚙️ Easy Integration with Selenium
+Works well with Selenium for UI automation
+👉 Combines readability + automation
+
+7. 📊 Data-Driven Testing
+Supports Scenario Outline for multiple test data sets
+
+We use Cucumber to make automation tests readable, reusable, and understandable 
+for both technical and non-technical stakeholders 
+while following BDD principles.
+
+
+Make sure you have installed:
+
+Java (JDK 8 or above)
+Maven
+Eclipse IDE or IntelliJ
+Jenkins
+Browser + WebDriver (ChromeDriver)
+
+2. Create Maven Project
+Open IDE
+Create Maven Project
+Add GroupId & ArtifactId
+
+project-name
+ └── src/test/java
+      ├── stepDefinitions
+      ├── runner
+ └── src/test/resources
+      └── features
+ └── pom.xml
+ 
+ 
+ <dependencies>
+
+    <!-- Selenium -->
+    <dependency>
+        <groupId>org.seleniumhq.selenium</groupId>
+        <artifactId>selenium-java</artifactId>
+        <version>4.18.1</version>
+    </dependency>
+
+    <!-- Cucumber -->
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-java</artifactId>
+        <version>7.15.0</version>
+    </dependency>
+
+    <dependency>
+        <groupId>io.cucumber</groupId>
+        <artifactId>cucumber-testng</artifactId>
+        <version>7.15.0</version>
+    </dependency>
+
+    <!-- TestNG -->
+    <dependency>
+        <groupId>org.testng</groupId>
+        <artifactId>testng</artifactId>
+        <version>7.9.0</version>
+        <scope>test</scope>
+    </dependency>
+
+</dependencies>
+
+
+src/test/resources/features/google.feature
+
+Feature: Google Search
+
+Scenario: Search functionality
+  Given user is on Google page
+  When user enters "Selenium"
+  Then results should be displayed 
+  And validate the Google page Title
+
+
+
+
+What is Maven Surefire Plugin?
+
+Maven Surefire Plugin is used to run test cases during the Maven build lifecycle.
+
+👉 It executes:
+
+TestNG tests
+JUnit tests
+Cucumber runner classes
+
+📌 Runs in test phase:
+
+mvn clean test
+⚙️ Basic Configuration
+
+Add inside pom.xml:
+
+<build>
+  <plugins>
+    
+    <plugin>
+      <groupId>org.apache.maven.plugins</groupId>
+      <artifactId>maven-surefire-plugin</artifactId>
+      <version>3.2.5</version>
+    </plugin>
+
+  </plugins>
+</build>
+🧪 Run Cucumber with TestNG
+
+👉 Surefire automatically runs your TestNG runner class
+
+Example:
+
+public class TestRunner extends AbstractTestNGCucumberTests {
+}
+📂 Run Specific Test Classes
+<configuration>
+    <includes>
+        <include>**/TestRunner.java</include>
+    </includes>
+</configuration>
+🎯 Run Using testng.xml
+<configuration>
+    <suiteXmlFiles>
+        <suiteXmlFile>testng.xml</suiteXmlFile>
+    </suiteXmlFiles>
+</configuration>
+⚡ Parallel Execution (Very Important 🔥)
+<configuration>
+    <parallel>methods</parallel>
+    <threadCount>3</threadCount>
+</configuration>
+
+👉 Options:
+
+methods
+classes
+tests
+📊 Pass System Properties (Environment)
+<configuration>
+    <systemPropertyVariables>
+        <env>QA</env>
+        <browser>chrome</browser>
+    </systemPropertyVariables>
+</configuration>
+
+👉 Access in code:
+
+System.getProperty("browser");
+🔁 Rerun Failed Tests
+<configuration>
+    <rerunFailingTestsCount>2</rerunFailingTestsCount>
+</configuration>
+🛑 Skip Tests (if needed)
+<configuration>
+    <skipTests>true</skipTests>
+</configuration>
+📊 Reports Generated
+
+After execution:
+
+target/surefire-reports/
+
+Contains:
+
+TestNG reports
+JUnit XML
+Logs
+
+🚀 What is Maven Lifecycle?
+
+Apache Maven lifecycle is a sequence of phases that define how a project is built and executed.
+
+🔄 Main Maven Lifecycle Phases
+1. Clean Lifecycle
+clean → deletes old build files
+👉 Ensures fresh execution
+2. Default Lifecycle (Most Important 🔥)
+validate → compile → test → package → verify → install → deploy
+Key Phases:
+validate → checks project structure
+compile → compiles Java code
+test → runs test cases (Cucumber here ✅)
+package → creates JAR/WAR
+install → installs into local repo
+3. Site Lifecycle
+Generates project documentation
+🔌 What is Maven Plugin?
+
+A Maven Plugin is a tool that performs a specific task during a lifecycle phase.
+
+👉 Example:
+
+Compile code
+Run tests
+Generate reports
+🔥 Most Important Plugins in Cucumber + Selenium
+1. Test Execution Plugin
+👉 Maven Surefire Plugin
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-surefire-plugin</artifactId>
+  <version>3.2.5</version>
+</plugin>
+
+👉 Role:
+
+Runs TestNG / Cucumber tests
+Executes Runner class
+
+📌 Triggered in:
+
+mvn test
+2. Reporting Plugin
+👉 Cucumber Reporting
+<plugin>
+  <groupId>net.masterthought</groupId>
+  <artifactId>maven-cucumber-reporting</artifactId>
+  <version>5.7.0</version>
+</plugin>
+
+👉 Role:
+
+Generates advanced HTML reports
+3. Compiler Plugin
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-compiler-plugin</artifactId>
+  <version>3.11.0</version>
+</plugin>
+
+👉 Role:
+
+Compiles Java code
+4. Clean Plugin
+<plugin>
+  <artifactId>maven-clean-plugin</artifactId>
+  <version>3.3.2</version>
+</plugin>
+
+👉 Role:
+
+Deletes old build files
+⚙️ How It Works in Cucumber + Selenium (Real Flow)
+
+When you run:
+
+mvn clean test
+
+👉 Step-by-step:
+
+clean phase
+Old reports deleted
+compile phase
+Java code compiled
+test phase (IMPORTANT 🔥)
+Surefire Plugin runs
+Cucumber Runner executes
+Selenium opens browser
+Scenarios executed
+report generation
+JSON → HTML / Allure reports
+🧪 Real-Time Example Flow
+Feature File → Step Definition → Runner Class → Maven → Surefire → Selenium → Report
+📊 Why Maven is Useful in Cucumber + Selenium?
+✅ 1. Dependency Management
+Automatically downloads libraries
+No manual JAR handling
+✅ 2. Test Execution
+Runs tests with simple command:
+mvn test
+✅ 3. CI/CD Integration
+Works with Jenkins
+Easy automation
+✅ 4. Reporting
+Integrates with:
+Cucumber HTML
+Allure
+Extent
+✅ 5. Parallel Execution
+Configure via Surefire plugin
+✅ 6. Environment Handling
+Pass parameters:
+mvn test -Dbrowser=chrome
+🔥 Real-Time Plugin Setup (Combined)
+<build>
+  <plugins>
+
+    <!-- Clean -->
+    <plugin>
+      <artifactId>maven-clean-plugin</artifactId>
+      <version>3.3.2</version>
+    </plugin>
+
+    <!-- Compiler -->
+    <plugin>
+      <artifactId>maven-compiler-plugin</artifactId>
+      <version>3.11.0</version>
+      <configuration>
+        <source>11</source>
+        <target>11</target>
+      </configuration>
+    </plugin>
+
+    <!-- Surefire -->
+    <plugin>
+      <artifactId>maven-surefire-plugin</artifactId>
+      <version>3.2.5</version>
+    </plugin>
+
+    <!-- Reporting -->
+    <plugin>
+      <groupId>net.masterthought</groupId>
+      <artifactId>maven-cucumber-reporting</artifactId>
+      <version>5.7.0</version>
+    </plugin>
+
+  </plugins>
+</build>
+
+
+A Query Parameter is appended to the URL after ? and is used to filter, search, or sort data.
+A Path Parameter is part of the URL path and is used to identify a specific resource.
+Path parameters identify a resource, while query parameters are used to filter or modify the response.
+
+Normal dynamic element Explicit Wait 
+✅Irregular loading / polling control Fluent Wait 
+✅Fixed delay❌ Thread.sleep() (avoid)
+
+✅ Interview One‑Liner (VERY IMPORTANT)
+Use this in interview 👇
+
+Explicit Wait waits for a specific condition for a specific time, whereas Fluent Wait provides additional control like polling frequency and exception handling.
+
+Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+        .withTimeout(Duration.ofSeconds(30))
+        .pollingEvery(Duration.ofSeconds(5))
+        .ignoring(NoSuchElementException.class);
+
+WebElement element = wait.until(driver ->
+        driver.findElement(By.id("username"))
+);
+
+Use Fluent Wait when:
+
+Element appears at irregular intervals/loading 
+AJAX applications
+Page behavior is unpredictable
+You want to ignore exceptions like NoSuchElementException
+
+
+
+age Object Model (POM) is a design pattern in Selenium that creates an object repository 
+to store all web elements of an application. 
+It reduces code duplication and simplifies test case maintenance by organizing elements in separate classes.
+Each web page or UI component is represented as a Java class with locators and methods.
+POM is used to separate UI elements (locators) and test logic into individual Java classes.
+The page objects encapsulates the elements,actions and validations specific to that page/component.
+It acts as an interface between the scripts and the UI elements,providing a higher-level abstraction
+
+
+
+
+			

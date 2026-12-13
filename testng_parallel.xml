@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="2" parallel="tests" name="Suite-Parallel">
+  <test  name="Test-Parallel">
+    <classes>
+      <class name="testng.Parallel_login_with_google_edge"/>
+    </classes>
+  </test> <!-- Test-Parallel -->
+  
+  
+  
+   <test name="Test-Parallel2">
+    <classes>
+      <class name="testng.Parallel_login_with_google_chrome"/>
+    </classes>
+    
+    
+   </test>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</suite> <!-- Suite-Parallel -->
+
+

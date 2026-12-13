@@ -1,0 +1,32 @@
+<suite name="BrowserStackSuite" parallel="tests" thread-count="3">
+
+<test name="Chrome_Windows">
+<parameter name="browser" value="Chrome"/>
+<parameter name="os" value="Windows"/>
+<parameter name="os_version" value="11"/>
+<classes>
+<class name="selenium.BrowserStackTest"/>
+</classes>
+</test>
+
+<test name="Safari_Mac">
+<parameter name="browser" value="Safari"/>
+<parameter name="os" value="OS X"/>
+<parameter name="os_version" value="Ventura"/>
+<classes>
+<class name="selenium.BrowserStackTest"/>
+</classes>
+</test>
+
+<test name="Firefox_Linux">
+<parameter name="browser" value="Firefox"/>
+<parameter name="os" value="Linux"/>
+<parameter name="os_version" value="Ubuntu"/>
+<classes>
+<class name="selenium.BrowserStackTest"/>
+</classes>
+</test>
+
+</suite>
+
+	

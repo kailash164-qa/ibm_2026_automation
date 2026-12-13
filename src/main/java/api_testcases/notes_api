@@ -1,0 +1,16 @@
+import static io.restassured.RestAssured.given;
+import io.restassured.response.Response;
+import io.restassured.path.json.JsonPath;
+import org.json.JSONObject;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+Interviewer: What is API chaining?
+
+"API chaining is a technique where we use the response of one API as input for another API. For example,
+when I create a user using a POST request, 
+I extract the generated user ID from the response and pass that ID to the
+ GET, PUT or DELETE request. In my automation framework, I use Rest Assured's JSONPath or extract methods 
+ to capture dynamic values and pass them between API requests."
+ 
+ 
+ 

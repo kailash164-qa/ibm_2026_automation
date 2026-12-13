@@ -1,0 +1,128 @@
+{
+    "employees": [
+        {
+            "id": 101,
+            "name": "Kailash",
+            "department": "QA",
+            "salary": 50000
+        },
+        {
+            "id": 102,
+            "name": "Rahul",
+            "department": "Developer",
+            "salary": 70000
+        },
+        {
+            "id": 103,
+            "name": "Amit",
+            "department": "QA",
+            "salary": 60000
+        },
+        {
+            "id": 104,
+            "name": "Raj",
+            "department": "Developer",
+            "salary": 80000
+        }
+    ]
+}
+
+
+
+
+Response response =
+    given()
+    .when()
+        .get("https://example.com/employees");
+
+String name = response.jsonPath().getString(
+    "employees.find { it.id == 102 }.name"
+);
+
+System.out.println(name);
+
+Response response =
+    given()
+    .when()
+        .get("https://example.com/employees");
+
+List<String> names = response.jsonPath().getList(
+    "employees.findAll { it.department == 'QA' }.name"
+);
+
+System.out.println(names);
+
+4. Practical examples for interviews
+Example 1: Find employee with highest salary
+int salary = response.jsonPath().getInt(
+    "employees.max { it.salary }.salary"
+);
+
+System.out.println(salary);
+
+
+Output:
+80000
+
+
+Example 2: Find employees earning more than 60000
+List<String> names = response.jsonPath().getList(
+    "employees.findAll { it.salary > 60000 }.name"
+);
+
+System.out.println(names);
+
+
+Output:
+[Rahul, Raj]
+
+
+Example 3: Find first employee working in Developer department
+String name = response.jsonPath().getString(
+    "employees.find { it.department == 'Developer' }.name"
+);
+
+System.out.println(name);
+
+
+Output:
+Rahul
+
+
+Example 4: Find all employee IDs
+List<Integer> ids = response.jsonPath().getList(
+    "employees.findAll { it.salary >= 50000 }.id"
+);
+
+System.out.println(ids);
+
+
+Output:
+[101, 102, 103, 104]
+
+
+Example 5: Find all QA employees earning above 50000
+List<String> names = response.jsonPath().getList(
+    "employees.findAll { it.department == 'QA' && it.salary > 50000 }.name"
+);
+
+System.out.println(names);
+
+
+Output:
+[Amit]
+
+
+5. Difference between find() and findAll()
+find()	findAll()
+Returns first matching element	Returns all matching elements
+Used for one record	Used for multiple records
+Can return null if no match	Returns an empty collection if no match
+Useful for finding a particular user	Useful for filtering users
+
+6. Important imports
+import static io.restassured.RestAssured.given;
+
+import io.restassured.response.Response;
+
+import java.util.List;
