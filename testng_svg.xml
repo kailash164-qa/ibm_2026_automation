@@ -18,11 +18,11 @@
 
         <classes>
 
-            <class name="testng.HandleSVG">
+            <class name="testng.GoogleLoginTest">
 
                 <!-- Method Execution -->
                 <methods>
-                       <include name="handleSVG"/>
+                       <include name="verifyGoogleLoginAndTitle"/>
                 </methods>
 
             </class>

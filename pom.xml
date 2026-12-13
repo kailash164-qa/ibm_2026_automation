@@ -215,7 +215,7 @@
 
                     <!-- TestNG Suite -->
                     <suiteXmlFiles>
-                        <suiteXmlFile>testng_svg.xml</suiteXmlFile>
+                        <suiteXmlFile>testng2.xml</suiteXmlFile>
                     </suiteXmlFiles>
 
                     <!-- Parallel Execution -->
